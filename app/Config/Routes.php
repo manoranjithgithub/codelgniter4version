@@ -19,5 +19,8 @@ $routes->get('visitors/add', 'VisitorsPage::add');
 // Visitors resource routes
 $routes->resource('visitors');
 
+// Health check
+$routes->get('health', 'Health::index');
+
 // Dashboard
 $routes->get('dashboard', 'Dashboard::index');
