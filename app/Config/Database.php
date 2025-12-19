@@ -26,12 +26,12 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'localhost',
-        'username'     => '',
-        'password'     => '',
-        'database'     => '',
-        'DBDriver'     => 'MySQLi',
-        'DBPrefix'     => '',
+        'hostname'     => getenv('HOST') ?: 'localhost',
+        'username'     => getenv('DB_USER') ?: '',
+        'password'     => getenv('PASSWORD') ?: '',
+        'database'     => getenv('DATABASE') ?: '',
+        'DBDriver'     => getenv('DB_DRIVER') ?: 'MySQLi',
+        'DBPrefix'     => getenv('DB_PREFIX') ?: '',
         'pConnect'     => false,
         'DBDebug'      => true,
         'charset'      => 'utf8mb4',
@@ -41,10 +41,11 @@ class Database extends Config
         'compress'     => false,
         'strictOn'     => false,
         'failover'     => [],
-        'port'         => 3306,
+        'port'         => getenv('DB_PORT') ? (int) getenv('DB_PORT') : 3306,
         'numberNative' => false,
         'foundRows'    => false,
         'dateFormat'   => [
+
             'date'     => 'Y-m-d',
             'datetime' => 'Y-m-d H:i:s',
             'time'     => 'H:i:s',

@@ -53,6 +53,16 @@ require FCPATH . '../app/Config/Paths.php';
 
 $paths = new Paths();
 
+// Load simple .env helper and import variables (if present)
+$envHelper = FCPATH . '../app/Helpers/env_helper.php';
+if (file_exists($envHelper)) {
+    require_once $envHelper;
+    if (function_exists('loadEnv')) {
+        // Load project root .env
+        loadEnv(FCPATH . '../.env');
+    }
+}
+
 // LOAD THE FRAMEWORK BOOTSTRAP FILE
 require $paths->systemDirectory . '/Boot.php';
 
