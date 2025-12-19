@@ -87,3 +87,75 @@ Stack trace:
 #11 C:\xampp\htdocs\codelgniter\dec\codelgniter4\system\Boot.php(133): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
 #12 C:\xampp\htdocs\codelgniter\dec\codelgniter4\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
 #13 {main}
+CRITICAL - 2025-12-19 10:37:56 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "visitors/total.php"
+[Method: GET, Route: visitors/total]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('visitors/total.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('visitors/total', [], true)
+ 3 APPPATH\Controllers\VisitorsPage.php(26): view('visitors/total', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\VisitorsPage->total()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\VisitorsPage))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-19 10:38:23 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "visitors/all.php"
+[Method: GET, Route: visitors/all]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('visitors/all.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('visitors/all', [], true)
+ 3 APPPATH\Controllers\VisitorsPage.php(15): view('visitors/all', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\VisitorsPage->all()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\VisitorsPage))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-19 10:38:31 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "visitors/total.php"
+[Method: GET, Route: visitors/total]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('visitors/total.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('visitors/total', [], true)
+ 3 APPPATH\Controllers\VisitorsPage.php(26): view('visitors/total', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\VisitorsPage->total()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\VisitorsPage))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-19 10:39:15 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "visitors/all.php"
+[Method: GET, Route: visitors/all]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('visitors/all.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('visitors/all', [], true)
+ 3 APPPATH\Controllers\VisitorsPage.php(15): view('visitors/all', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\VisitorsPage->all()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\VisitorsPage))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-19 10:39:42 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "visitors/total.php"
+[Method: GET, Route: visitors/total]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('visitors/total.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('visitors/total', [], true)
+ 3 APPPATH\Controllers\VisitorsPage.php(26): view('visitors/total', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\VisitorsPage->total()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\VisitorsPage))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-19 10:42:06 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "visitors/all.php"
+[Method: GET, Route: visitors/all]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(214): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('visitors/all.php')
+ 2 SYSTEMPATH\Common.php(1199): CodeIgniter\View\View->render('visitors/all', [], true)
+ 3 APPPATH\Controllers\VisitorsPage.php(15): view('visitors/all', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\VisitorsPage->all()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\VisitorsPage))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

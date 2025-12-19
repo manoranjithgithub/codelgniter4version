@@ -28,6 +28,21 @@ class Visitors extends ResourceController
         $data = $this->request->getJSON(true) ?? $this->request->getPost();
         if (!$data) return $this->failValidationErrors('No input provided.');
 
+        // Validation rules
+        $rules = [
+            'name' => 'required|min_length[2]|max_length[255]',
+            'phone' => 'permit_empty|max_length[50]',
+            'purpose' => 'permit_empty|max_length[255]',
+            'vehicle' => 'permit_empty|max_length[255]',
+        ];
+
+        $validation = \Config\Services::validation();
+        $validation->setRules($rules);
+
+        if (!$validation->run($data)) {
+            return $this->failValidationErrors($validation->getErrors());
+        }
+
         $data['created_at'] = date('Y-m-d H:i:s');
         $id = $this->model->insert($data);
         $visitor = $this->model->find($id);

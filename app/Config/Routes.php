@@ -11,6 +11,11 @@ $routes->setAutoRoute(true);
 // Make Dashboard the landing page
 $routes->get('/', 'Dashboard::index');
 
+// Visitor pages (web views)
+$routes->get('visitors/all', 'VisitorsPage::all');
+$routes->get('visitors/total', 'VisitorsPage::total');
+$routes->get('visitors/add', 'VisitorsPage::add');
+
 // Visitors resource routes
 $routes->resource('visitors');
 
