@@ -4,8 +4,9 @@ namespace App\Controllers;
 
 class Home extends BaseController
 {
-    public function index(): string
+    public function index()
     {
-        return view('welcome_message');
+        // Redirect root visitors to the dashboard
+        return redirect()->to(site_url('dashboard'));
     }
 }
