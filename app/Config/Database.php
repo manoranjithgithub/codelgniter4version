@@ -196,32 +196,77 @@ class Database extends Config
         parent::__construct();
 
         // Populate runtime values from environment variables (function calls are not allowed in property defaults)
-        if (getenv('HOST') !== false) {
-            $this->default['hostname'] = getenv('HOST');
+        // Support multiple common environment variable names and DATABASE_URL (e.g., Heroku style)
+        $getenvAny = function (array $names) {
+            foreach ($names as $name) {
+                $v = getenv($name);
+                if ($v !== false) {
+                    return $v;
+                }
+            }
+
+            return false;
+        };
+
+        // DATABASE_URL parsing (postgres/mysql style): scheme://user:pass@host:port/dbname
+        if (($databaseUrl = getenv('DATABASE_URL')) !== false) {
+            $parts = parse_url($databaseUrl);
+            if ($parts !== false) {
+                if (isset($parts['host'])) {
+                    $this->default['hostname'] = $parts['host'];
+                }
+                if (isset($parts['user'])) {
+                    $this->default['username'] = $parts['user'];
+                }
+                if (isset($parts['pass'])) {
+                    $this->default['password'] = $parts['pass'];
+                }
+                if (isset($parts['port'])) {
+                    $this->default['port'] = (int) $parts['port'];
+                }
+                if (isset($parts['path'])) {
+                    $this->default['database'] = ltrim($parts['path'], '/');
+                }
+                if (isset($parts['scheme'])) {
+                    $scheme = strtolower($parts['scheme']);
+                    if ($scheme === 'postgres' || $scheme === 'postgresql') {
+                        $this->default['DBDriver'] = 'Postgre';
+                    } elseif ($scheme === 'mysql') {
+                        $this->default['DBDriver'] = 'MySQLi';
+                    } elseif ($scheme === 'sqlite' || $scheme === 'sqlite3') {
+                        $this->default['DBDriver'] = 'SQLite3';
+                    }
+                }
+            }
         }
 
-        if (getenv('DB_USER') !== false) {
-            $this->default['username'] = getenv('DB_USER');
+        // Individual fallbacks for common env var names
+        if (($v = $getenvAny(['HOST', 'DB_HOST', 'DATABASE_HOST', 'MYSQL_HOST'])) !== false) {
+            $this->default['hostname'] = $v;
         }
 
-        if (getenv('PASSWORD') !== false) {
-            $this->default['password'] = getenv('PASSWORD');
+        if (($v = $getenvAny(['DB_USER', 'DB_USERNAME', 'USERNAME'])) !== false) {
+            $this->default['username'] = $v;
         }
 
-        if (getenv('DATABASE') !== false) {
-            $this->default['database'] = getenv('DATABASE');
+        if (($v = $getenvAny(['PASSWORD', 'DB_PASSWORD', 'DB_PASS'])) !== false) {
+            $this->default['password'] = $v;
         }
 
-        if (getenv('DB_DRIVER') !== false) {
-            $this->default['DBDriver'] = getenv('DB_DRIVER');
+        if (($v = $getenvAny(['DATABASE', 'DB_DATABASE', 'DB_NAME'])) !== false) {
+            $this->default['database'] = $v;
         }
 
-        if (getenv('DB_PREFIX') !== false) {
-            $this->default['DBPrefix'] = getenv('DB_PREFIX');
+        if (($v = $getenvAny(['DB_DRIVER', 'DATABASE_DRIVER'])) !== false) {
+            $this->default['DBDriver'] = $v;
         }
 
-        if (getenv('DB_PORT') !== false) {
-            $this->default['port'] = (int) getenv('DB_PORT');
+        if (($v = $getenvAny(['DB_PREFIX', 'DATABASE_PREFIX'])) !== false) {
+            $this->default['DBPrefix'] = $v;
+        }
+
+        if (($v = $getenvAny(['DB_PORT', 'DATABASE_PORT', 'PORT'])) !== false) {
+            $this->default['port'] = (int) $v;
         }
 
         // Ensure that we always set the database group to 'tests' if

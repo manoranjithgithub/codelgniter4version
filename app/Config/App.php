@@ -16,7 +16,28 @@ class App extends BaseConfig
      *
      * E.g., http://example.com/
      */
-    public string $baseURL = 'http://localhost:8080/';
+    public string $baseURL = '';
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $getenvAny = function (array $names) {
+            foreach ($names as $name) {
+                $v = getenv($name);
+                if ($v !== false) {
+                    return $v;
+                }
+            }
+
+            return false;
+        };
+
+        if (($v = $getenvAny(['APP_BASE_URL', 'BASE_URL', 'APP_URL'])) !== false) {
+            // Ensure trailing slash
+            $this->baseURL = rtrim($v, '/') . '/';
+        }
+    }
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
