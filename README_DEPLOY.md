@@ -24,8 +24,9 @@ If you're deploying this CodeIgniter 4 app to Nimbuz, ensure the following:
 
 Local development / troubleshooting
 - The supplied `Procfile` now points to `sh bin/start` which will attempt to run `vendor/bin/heroku-php-apache2 public/` if present (as on Heroku), and otherwise will fall back to `php -S` for simple local testing.
+- A small local shim is included at `vendor/bin/heroku-php-apache2` so scripts that call the Heroku helper will work locally by starting PHP's built-in server. This avoids the "not found" fallback message when running common commands.
 - To run locally: `sh bin/start` or run `php -S localhost:8080 -t public/` directly.
-- If you need `bin/start` to be executable in your repo, run (on POSIX/git Bash):
-  `git update-index --add --chmod=+x bin/start` or `chmod +x bin/start`.
+- If you need `bin/start` or the shim to be executable in your repo, run (on POSIX/git Bash):
+  `git update-index --add --chmod=+x bin/start` and `git update-index --add --chmod=+x vendor/bin/heroku-php-apache2` or use `chmod +x` accordingly.
 
 If you want, I can add an automated deployment script or check the current Nimbuz app logs for you if you provide access or the logs here.

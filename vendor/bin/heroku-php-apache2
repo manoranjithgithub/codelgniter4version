@@ -1,0 +1,15 @@
+#!/bin/sh
+# Local shim for heroku-php-apache2
+# If the real helper is present in the vendor tree this will be replaced by it on platforms that install it.
+# Otherwise, this script provides a simple compatibility layer that starts PHP's built-in server.
+
+DOCROOT="${1:-public/}"
+PORT="${PORT:-8080}"
+
+# If someone installed the real helper under vendor (not likely locally), try to exec it by scanning common locations
+if [ -x "vendor/heroku/heroku-php-apache2/bin/heroku-php-apache2" ]; then
+  exec vendor/heroku/heroku-php-apache2/bin/heroku-php-apache2 "$@"
+fi
+
+# Fallback: start PHP built-in server
+exec php -S 0.0.0.0:${PORT} -t "$DOCROOT" -d display_errors=1
