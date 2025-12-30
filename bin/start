@@ -1,0 +1,11 @@
+#!/bin/sh
+# Start script: prefer Heroku's apache helper if available, otherwise fall back to PHP built-in server
+
+if [ -x "vendor/bin/heroku-php-apache2" ]; then
+  exec vendor/bin/heroku-php-apache2 public/
+else
+  echo "vendor/bin/heroku-php-apache2 not found — falling back to PHP built-in server"
+  # Use $PORT if set (Heroku), otherwise default to 8080 for local dev
+  : "${PORT:=8080}"
+  exec php -S 0.0.0.0:${PORT} -t public/ -d display_errors=1
+fi
