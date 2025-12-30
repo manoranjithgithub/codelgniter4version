@@ -26,12 +26,12 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => getenv('HOST') ?: 'localhost',
-        'username'     => getenv('DB_USER') ?: '',
-        'password'     => getenv('PASSWORD') ?: '',
-        'database'     => getenv('DATABASE') ?: '',
-        'DBDriver'     => getenv('DB_DRIVER') ?: 'MySQLi',
-        'DBPrefix'     => getenv('DB_PREFIX') ?: '',
+        'hostname'     => 'localhost',
+        'username'     => '',
+        'password'     => '',
+        'database'     => '',
+        'DBDriver'     => 'MySQLi',
+        'DBPrefix'     => '',
         'pConnect'     => false,
         'DBDebug'      => true,
         'charset'      => 'utf8mb4',
@@ -41,7 +41,7 @@ class Database extends Config
         'compress'     => false,
         'strictOn'     => false,
         'failover'     => [],
-        'port'         => getenv('DB_PORT') ? (int) getenv('DB_PORT') : 3306,
+        'port'         => 3306,
         'numberNative' => false,
         'foundRows'    => false,
         'dateFormat'   => [
@@ -194,6 +194,35 @@ class Database extends Config
     public function __construct()
     {
         parent::__construct();
+
+        // Populate runtime values from environment variables (function calls are not allowed in property defaults)
+        if (getenv('HOST') !== false) {
+            $this->default['hostname'] = getenv('HOST');
+        }
+
+        if (getenv('DB_USER') !== false) {
+            $this->default['username'] = getenv('DB_USER');
+        }
+
+        if (getenv('PASSWORD') !== false) {
+            $this->default['password'] = getenv('PASSWORD');
+        }
+
+        if (getenv('DATABASE') !== false) {
+            $this->default['database'] = getenv('DATABASE');
+        }
+
+        if (getenv('DB_DRIVER') !== false) {
+            $this->default['DBDriver'] = getenv('DB_DRIVER');
+        }
+
+        if (getenv('DB_PREFIX') !== false) {
+            $this->default['DBPrefix'] = getenv('DB_PREFIX');
+        }
+
+        if (getenv('DB_PORT') !== false) {
+            $this->default['port'] = (int) getenv('DB_PORT');
+        }
 
         // Ensure that we always set the database group to 'tests' if
         // we are currently running an automated test suite, so that
