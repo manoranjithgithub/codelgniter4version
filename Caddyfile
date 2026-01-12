@@ -1,0 +1,20 @@
+# Caddyfile for CodeIgniter4 app
+# Serves the app from /app/public and routes non-file requests to index.php
+
+:80 {
+    root * /app/public
+    encode gzip
+
+    # If the requested path is not a real file, rewrite to index.php
+    @notFile {
+        not file
+    }
+    rewrite @notFile /index.php
+
+    # Adjust this to your PHP backend: TCP address or unix socket
+    # Example TCP: php_fastcgi 127.0.0.1:9000
+    # Example socket: php_fastcgi unix//run/frankenphp.sock
+    php_fastcgi 127.0.0.1:9000
+
+    file_server
+}
